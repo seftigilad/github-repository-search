@@ -1,0 +1,50 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-sm-10 col-md-7 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <div class="text-center mb-4">
+          <i class="bi bi-github display-4"></i>
+          <h1 class="h4 mt-2 mb-1">GitHub Repository Search</h1>
+          <p class="text-body-secondary mb-0">Enter any user name to start.</p>
+        </div>
+
+        @if (notice() && !error()) {
+          <div class="alert alert-warning py-2" role="status">{{ notice() }}</div>
+        }
+        @if (error(); as message) {
+          <div class="alert alert-danger py-2" role="alert">{{ message }}</div>
+        }
+
+        <form (ngSubmit)="submit()" #form="ngForm" novalidate>
+          <div class="mb-3">
+            <label for="userName" class="form-label">User name</label>
+            <input
+              id="userName"
+              name="userName"
+              class="form-control form-control-lg"
+              autocomplete="username"
+              autofocus
+              required
+              [maxlength]="maxLength"
+              [(ngModel)]="userName"
+              [disabled]="submitting()"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg w-100"
+            [disabled]="!userName().trim() || submitting()"
+          >
+            @if (submitting()) {
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Logging in…
+            } @else {
+              <i class="bi bi-box-arrow-in-right me-2"></i>Log in
+            }
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

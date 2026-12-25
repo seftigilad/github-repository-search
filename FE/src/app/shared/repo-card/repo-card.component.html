@@ -1,0 +1,61 @@
+@let repo = repository();
+
+<div class="card h-100 shadow-sm repo-card">
+  <div class="card-body d-flex flex-column">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <img
+        class="rounded-circle border flex-shrink-0"
+        [src]="repo.owner.avatar_url"
+        [alt]="repo.owner.login + ' avatar'"
+        width="56"
+        height="56"
+        loading="lazy"
+      />
+      <div class="min-w-0">
+        <h2 class="h6 card-title mb-1 text-truncate" [title]="repo.full_name">
+          <a [href]="repo.html_url" target="_blank" rel="noopener noreferrer">
+            {{ repo.name }}
+          </a>
+        </h2>
+        <div class="small text-body-secondary text-truncate">{{ repo.owner.login }}</div>
+      </div>
+    </div>
+
+    <p class="card-text small text-body-secondary description">
+      {{ repo.description || 'No description.' }}
+    </p>
+
+    <div class="mt-auto d-flex align-items-center gap-3 small text-body-secondary">
+      <span title="Stars"><i class="bi bi-star me-1"></i>{{ repo.stargazers_count | number }}</span>
+      @if (repo.language) {
+        <span title="Language"><i class="bi bi-code-slash me-1"></i>{{ repo.language }}</span>
+      }
+
+      <button
+        type="button"
+        class="btn btn-sm ms-auto"
+        [class.btn-primary]="bookmarked()"
+        [class.btn-outline-primary]="!bookmarked()"
+        [disabled]="busy()"
+        [attr.aria-pressed]="bookmarked()"
+        [attr.aria-label]="(bookmarked() ? 'Remove bookmark for ' : 'Bookmark ') + repo.full_name"
+        [title]="bookmarked() ? 'Remove bookmark' : 'Bookmark'"
+        (click)="bookmarkToggle.emit(repo)"
+      >
+        @if (busy()) {
+          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        } @else {
+          <i
+            class="bi"
+            [class.bi-bookmark-fill]="bookmarked()"
+            [class.bi-bookmark]="!bookmarked()"
+          ></i>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if (bookmarkedAt(); as date) {
+    <div class="card-footer small text-body-secondary">Bookmarked {{ date | date: 'medium' }}</div>
+  }
+</div>

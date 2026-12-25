@@ -1,0 +1,3 @@
+# Each part has its own .gitignore (BE/.gitignore, FE/.gitignore). These are shared extras.
+.DS_Store
+Thumbs.db

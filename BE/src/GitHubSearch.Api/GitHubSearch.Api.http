@@ -1,0 +1,43 @@
+### Manual requests for VS Code (REST Client) or Visual Studio.
+### Run "Login" first, then paste the returned token below.
+
+@baseUrl = http://localhost:5019
+@token = paste-token-here
+
+### Login (any user name works in this demo)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{ "userName": "demo" }
+
+### Who am I
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Search repositories
+GET {{baseUrl}}/api/repositories/search?q=angular&page=1&perPage=10
+Authorization: Bearer {{token}}
+
+### Bookmark a repository (the body is a full item from the search; trimmed here)
+POST {{baseUrl}}/api/bookmarks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id": 24195339,
+  "name": "angular",
+  "full_name": "angular/angular",
+  "owner": { "login": "angular", "avatar_url": "https://avatars.githubusercontent.com/u/139426?v=4" }
+}
+
+### List bookmarks
+GET {{baseUrl}}/api/bookmarks
+Authorization: Bearer {{token}}
+
+### Remove a bookmark
+DELETE {{baseUrl}}/api/bookmarks/24195339
+Authorization: Bearer {{token}}
+
+### Logout
+POST {{baseUrl}}/api/auth/logout
+Authorization: Bearer {{token}}

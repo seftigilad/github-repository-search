@@ -1,0 +1,24 @@
+.repo-card {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--bs-box-shadow) !important;
+  }
+}
+
+// Lets text-truncate work inside a flex child.
+.min-w-0 {
+  min-width: 0;
+}
+
+// Keep cards the same height: show at most three lines of the description.
+.description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

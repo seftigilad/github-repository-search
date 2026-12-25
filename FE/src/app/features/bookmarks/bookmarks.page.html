@@ -1,0 +1,50 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Bookmarks</h1>
+  <button
+    type="button"
+    class="btn btn-outline-secondary btn-sm"
+    [disabled]="bookmarks.loading()"
+    (click)="reload()"
+  >
+    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+  </button>
+</div>
+
+@if (bookmarks.loadError(); as message) {
+  <div class="alert alert-danger d-flex align-items-center justify-content-between" role="alert">
+    <span><i class="bi bi-exclamation-triangle me-2"></i>{{ message }}</span>
+    <button type="button" class="btn btn-outline-danger btn-sm" (click)="reload()">
+      Try again
+    </button>
+  </div>
+}
+
+@if (bookmarks.loading() && bookmarks.count() === 0) {
+  <div class="text-center py-5" role="status">
+    <div class="spinner-border text-primary" aria-hidden="true"></div>
+    <p class="mt-3 text-body-secondary">Loading bookmarks…</p>
+  </div>
+} @else if (bookmarks.count() === 0 && !bookmarks.loadError()) {
+  <div class="text-center text-body-secondary py-5">
+    <i class="bi bi-bookmark display-4"></i>
+    <p class="mt-3">You have no bookmarks yet.</p>
+    <a routerLink="/search" class="btn btn-primary"
+      ><i class="bi bi-search me-1"></i>Search repositories</a
+    >
+  </div>
+} @else {
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3">
+    @for (bookmark of bookmarks.bookmarks(); track bookmark.id) {
+      <div class="col">
+        <!-- On this screen the bookmark button removes the bookmark. -->
+        <app-repo-card
+          [repository]="bookmark.repository"
+          [bookmarked]="true"
+          [busy]="bookmarks.isPending(bookmark.id)"
+          [bookmarkedAt]="bookmark.bookmarkedAt"
+          (bookmarkToggle)="bookmarks.remove($event.id, $event.full_name)"
+        />
+      </div>
+    }
+  </div>
+}
